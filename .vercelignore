@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+!.env.example
+vendor/
+storage/logs/*
+storage/runtime/*
+storage/backups/*
+web/cpresources/*
+node_modules/
+.DS_Store
