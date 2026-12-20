@@ -1,0 +1,24 @@
+columnSuffix: null
+handle: courseCategories
+instructions: null
+name: 'Course Category'
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: null
+  minRelations: null
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  source: 'group:c5dbadcc-9834-46ce-aea4-77c2fefd0356' # Course Categories
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Categories
+warning: null

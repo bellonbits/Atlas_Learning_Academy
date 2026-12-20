@@ -1,0 +1,94 @@
+{% extends '_layouts/base.twig' %}
+
+{% block content %}
+  <section class="page-banner">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="{{ url('/') }}">Home</a> /</li>
+          <li aria-current="page">Admissions</li>
+        </ol>
+      </nav>
+      {% if entry.heroEyebrow %}<span class="eyebrow">{{ entry.heroEyebrow }}</span>{% endif %}
+      <h1>{{ entry.heroHeading ?: entry.title }}</h1>
+      <p class="lead">{{ entry.heroSubheading }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="prose" style="max-width: 72ch; margin-bottom: 40px;">
+        <h2>Admissions Overview</h2>
+        {{ entry.bodyContent|raw }}
+      </div>
+
+      <span class="eyebrow">How to Join</span>
+      <h2>Application Process</h2>
+      <div class="grid grid-4" style="margin-top: 24px;">
+        {% for step in entry.applicationSteps.all() %}
+          <div class="card" style="padding: 24px;">
+            <span class="eyebrow">{{ step.itemSubtitle }}</span>
+            <h3>{{ step.itemTitle }}</h3>
+            <p style="margin: 0; color: var(--text-muted); font-size: 0.9375rem;">{{ step.itemDescription }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light" aria-labelledby="faq-heading">
+    <div class="container" style="max-width: 900px;">
+      <span class="eyebrow">Common Questions</span>
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+      <div style="margin-top: 24px;" x-data="{ openFaq: 0 }">
+        {% for faq in entry.faqItems.all() %}
+          <div class="accordion-item">
+            <button
+              type="button"
+              class="accordion-trigger"
+              :aria-expanded="(openFaq === {{ loop.index0 }}).toString()"
+              aria-controls="faq-panel-{{ loop.index0 }}"
+              @click="openFaq = (openFaq === {{ loop.index0 }} ? -1 : {{ loop.index0 }})"
+            >
+              <span>{{ faq.itemTitle }}</span>
+              <span aria-hidden="true" x-text="openFaq === {{ loop.index0 }} ? '−' : '+'">+</span>
+            </button>
+            <div
+              id="faq-panel-{{ loop.index0 }}"
+              class="accordion-panel"
+              x-show="openFaq === {{ loop.index0 }}"
+            >
+              <p style="margin: 0;">{{ faq.itemDescription }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="enquiry-form" class="section" aria-labelledby="admissions-form-heading">
+    <div class="container detail-layout">
+      <div>
+        <span class="eyebrow">Programme Enquiry</span>
+        <h2 id="admissions-form-heading">Submit a Programme Enquiry</h2>
+        <p class="lead" style="margin-bottom: 28px;">Share your background and programme interests. Our admissions team responds within one business day.</p>
+        {% include '_partials/enquiry-form.twig' with {
+          formId: 'admissions-enquiry-form',
+          defaultType: 'programme',
+          submitLabel: 'Send Programme Enquiry'
+        } %}
+      </div>
+
+      <aside class="sidebar-card">
+        <h3>Admissions Office</h3>
+        <ul class="spec-list">
+          <li><span>Admissions</span><strong><a href="mailto:{{ contactInformation.admissionsEmail }}">{{ contactInformation.admissionsEmail }}</a></strong></li>
+          <li><span>Telephone</span><strong>{{ contactInformation.phone }}</strong></li>
+          <li><span>Hours</span><strong>{{ contactInformation.officeHours }}</strong></li>
+        </ul>
+        <p style="margin: 0; font-size: 0.9375rem; color: var(--text-muted); white-space: pre-line;">{{ contactInformation.campusAddress }}</p>
+      </aside>
+    </div>
+  </section>
+{% endblock %}

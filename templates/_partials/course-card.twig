@@ -1,0 +1,43 @@
+{# Reusable Course Card Partial #}
+{% set category = course.courseCategories.one() %}
+{% set instructor = course.courseInstructors.one() %}
+{% set image = course.featuredImage.one() %}
+
+<article class="card">
+  {% if image %}
+    <div class="card-media">
+      <img
+        src="{{ image.getUrl() }}"
+        alt="{{ image.alt ?? course.title }}"
+        loading="lazy"
+        width="800"
+        height="500"
+      >
+    </div>
+  {% endif %}
+  <div class="card-body">
+    <div class="card-meta">
+      {% if category %}
+        <span class="badge">{{ category.title }}</span>
+      {% endif %}
+      {% if course.courseLevel %}
+        <span class="badge badge-neutral">{{ course.courseLevel.label }}</span>
+      {% endif %}
+    </div>
+
+    <h3 class="card-title">
+      <a href="{{ course.url }}">{{ course.title }}</a>
+    </h3>
+
+    <p style="margin: 0 0 16px; color: var(--text-muted); font-size: 0.9375rem;">
+      {{ course.shortDescription }}
+    </p>
+
+    <div class="card-footer">
+      <span style="color: var(--text-muted);">
+        {{ course.courseDuration }}{% if instructor %} · {{ instructor.title }}{% endif %}
+      </span>
+      <a href="{{ course.url }}" style="font-weight: 600; white-space: nowrap;">View Course &rarr;</a>
+    </div>
+  </div>
+</article>

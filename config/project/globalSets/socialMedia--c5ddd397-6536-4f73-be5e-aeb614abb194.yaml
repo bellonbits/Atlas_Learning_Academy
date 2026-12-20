@@ -1,0 +1,82 @@
+fieldLayouts:
+  d9b7ba17-9e28-47f6-b108-6d065f55b52b:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 86975e16-2660-4086-95a8-62d47bd94495 # LinkedIn Profile URL
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b8d63596-3849-4d5b-93d5-c550d38cc894
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9d03e985-ce2a-421a-ad6b-42113b5e3a8b # GitHub URL
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1eec3e7e-1449-4da4-a470-0ff38976c0d5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d2d5baae-2d07-48d1-9e56-6d23aa586d35 # YouTube URL
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 320d5f4b-b54e-499f-8766-552c88d2016c
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1eeecbfc-c4ff-4c49-a9de-c5889526d430 # X / Twitter URL
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 16375a60-37ac-4200-9c23-501c30fd3d51
+            userCondition: null
+            warning: null
+            width: 100
+        name: Settings
+        uid: 7236f524-5ed0-4979-bdb3-289e655d7ecc
+        userCondition: null
+    thumbFieldKey: null
+handle: socialMedia
+name: 'Social Media'
+sortOrder: 3

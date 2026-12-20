@@ -1,0 +1,99 @@
+fieldLayouts:
+  7bcb3f01-e14c-4c71-8449-b35d1f2e8e84:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7b1ba4b5-bfd0-4f6b-9e06-d29d6b799e58 # Enable Analytics Tracking
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: da1f4964-c953-42e3-b2e2-c132ec3b62a6
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 57a0bffa-c045-4bf6-9770-2500cb4c9084 # GA4 Measurement ID Override
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3182aaf3-0210-4103-b967-ef9582b3bc5e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0e70fc43-e6fd-43dd-88b3-231a34887830 # GTM Container ID Override
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 46d9a6cb-be05-4cf3-9027-dc4fe237cc8c
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4382e016-a343-4073-9a80-773d7d21d27e # Cookie Banner Heading
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1c4cf06e-e271-454a-859e-bfb1f7e9239b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2f0d667c-1caf-4c5a-8680-755cedc6647a # Cookie Banner Message
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 714c7c6e-9579-4026-b6fd-541dbbae0d36
+            userCondition: null
+            warning: null
+            width: 100
+        name: Settings
+        uid: b2e86062-3437-494b-bbc4-b47717a47d0f
+        userCondition: null
+    thumbFieldKey: null
+handle: analyticsConfiguration
+name: 'Analytics Configuration'
+sortOrder: 6

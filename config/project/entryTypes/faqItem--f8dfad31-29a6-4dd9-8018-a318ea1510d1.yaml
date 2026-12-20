@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  49599c16-38dc-4b97-9121-1d5f6be411f8:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6f8df28e-54fc-4708-b4a9-9e22866974aa # Title
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7a190387-bc47-4707-84f3-2104dced20a3
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 986ae206-a2b3-42b5-b951-cfc16be55522 # Description
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0473f1c0-fcf2-4099-b9e6-edbe199b124e
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: bfd22639-3cf3-48f3-98d5-1c3a33429239
+        userCondition: null
+    thumbFieldKey: null
+handle: faqItem
+hasTitleField: false
+icon: null
+name: 'FAQ Item'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

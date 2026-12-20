@@ -1,0 +1,49 @@
+columnSuffix: null
+handle: qualifications
+instructions: null
+name: Qualifications
+searchable: false
+settings:
+  addRowLabel: 'Add qualification'
+  columns:
+    __assoc__:
+      -
+        - col1
+        -
+          __assoc__:
+            -
+              - heading
+              - 'Degree / Credential'
+            -
+              - handle
+              - qualification
+            -
+              - type
+              - singleline
+            -
+              - width
+              - 55%
+      -
+        - col2
+        -
+          __assoc__:
+            -
+              - heading
+              - Institution
+            -
+              - handle
+              - institution
+            -
+              - type
+              - singleline
+            -
+              - width
+              - 45%
+  maxRows: null
+  minRows: null
+  staticRows: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Table
+warning: null

@@ -1,0 +1,193 @@
+{% extends '_layouts/base.twig' %}
+
+{% set category = entry.courseCategories.one() %}
+{% set instructors = entry.courseInstructors.with(['featuredImage']).all() %}
+{% set featuredImg = entry.featuredImage.one() %}
+
+{% block structuredData %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": {{ entry.title|json_encode|raw }},
+    "description": {{ entry.shortDescription|json_encode|raw }},
+    "provider": {
+      "@type": "EducationalOrganization",
+      "name": {{ (siteSettings.institutionName ?? currentSite.name)|json_encode|raw }},
+      "sameAs": {{ siteUrl|json_encode|raw }}
+    }
+  }
+  </script>
+{% endblock %}
+
+{% block pageEvent %}
+  <script>
+    window.ATLAS_PAGE_EVENT = {
+      name: 'course_detail_view',
+      params: {
+        course_title: {{ entry.title|json_encode|raw }},
+        course_slug: {{ entry.slug|json_encode|raw }},
+        course_category: {{ (category.title ?? '')|json_encode|raw }}
+      }
+    };
+  </script>
+{% endblock %}
+
+{% block content %}
+  <section class="page-banner">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="{{ url('/') }}">Home</a> /</li>
+          <li><a href="{{ url('courses') }}">Courses</a> /</li>
+          {% if category %}
+            <li><a href="{{ url('courses', { category: category.slug }) }}">{{ category.title }}</a> /</li>
+          {% endif %}
+          <li aria-current="page">{{ entry.title }}</li>
+        </ol>
+      </nav>
+
+      <div class="card-meta" style="margin-bottom: 14px;">
+        {% if category %}<span class="badge">{{ category.title }}</span>{% endif %}
+        {% if entry.courseLevel %}<span class="badge badge-neutral">{{ entry.courseLevel.label }}</span>{% endif %}
+        {% if entry.deliveryMode %}<span class="badge badge-neutral">{{ entry.deliveryMode.label }}</span>{% endif %}
+      </div>
+
+      <h1>{{ entry.title }}</h1>
+      <p class="lead">{{ entry.shortDescription }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-layout">
+      <div>
+        {% if featuredImg %}
+          <div style="border-radius: var(--radius-md); overflow: hidden; margin-bottom: 32px; border: 1px solid var(--border-light);">
+            <img src="{{ featuredImg.getUrl() }}" alt="{{ featuredImg.alt ?? entry.title }}" width="800" height="500" style="width: 100%;">
+          </div>
+        {% endif %}
+
+        <div class="prose">
+          <h2>Programme Overview</h2>
+          {{ entry.bodyContent|raw }}
+
+          {% if entry.learningOutcomes|length %}
+            <h2>Learning Outcomes</h2>
+            <ul>
+              {% for row in entry.learningOutcomes %}
+                <li>{{ row.outcome }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {% if entry.prerequisites %}
+            <h2>Prerequisites</h2>
+            {{ entry.prerequisites|raw }}
+          {% endif %}
+        </div>
+
+        {% set modules = entry.curriculumModules.all() %}
+        {% if modules|length %}
+          <div style="margin-top: 40px;" x-data="{ openIndex: 0 }">
+            <h2>Curriculum Overview</h2>
+            {% for mod in modules %}
+              <div class="accordion-item">
+                <button
+                  type="button"
+                  class="accordion-trigger"
+                  :aria-expanded="(openIndex === {{ loop.index0 }}).toString()"
+                  aria-controls="module-panel-{{ loop.index0 }}"
+                  @click="openIndex = (openIndex === {{ loop.index0 }} ? -1 : {{ loop.index0 }})"
+                >
+                  <span>
+                    <strong>{{ mod.itemTitle }}</strong>
+                    {% if mod.itemSubtitle %}
+                      <span style="font-weight: 500; color: var(--text-muted); margin-left: 8px; font-size: 0.9375rem;">({{ mod.itemSubtitle }})</span>
+                    {% endif %}
+                  </span>
+                  <span aria-hidden="true" x-text="openIndex === {{ loop.index0 }} ? '−' : '+'">+</span>
+                </button>
+                <div
+                  id="module-panel-{{ loop.index0 }}"
+                  class="accordion-panel"
+                  x-show="openIndex === {{ loop.index0 }}"
+                >
+                  <p style="margin: 0;">{{ mod.itemDescription }}</p>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if instructors|length %}
+          <div style="margin-top: 44px;">
+            <h2>Programme Faculty</h2>
+            <div class="grid grid-2" style="margin-top: 16px;">
+              {% for inst in instructors %}
+                {% set photo = inst.featuredImage.one() %}
+                <article class="card" style="flex-direction: row; align-items: center; padding: 18px; gap: 16px;">
+                  {% if photo %}
+                    <img src="{{ photo.getUrl() }}" alt="{{ photo.alt ?? inst.title }}" width="80" height="80" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
+                  {% endif %}
+                  <div>
+                    <h3 style="font-size: 1.0625rem; margin-bottom: 4px;"><a href="{{ inst.url }}">{{ inst.title }}</a></h3>
+                    <p style="margin: 0; font-size: 0.875rem; color: var(--text-muted);">{{ inst.professionalTitle }}</p>
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        <div id="programme-enquiry" style="margin-top: 48px; padding: 32px; background: var(--bg-light); border: 1px solid var(--border-light); border-radius: var(--radius-md);">
+          <h2>{{ entry.ctaHeading ?: 'Enquire About This Programme' }}</h2>
+          <p style="color: var(--text-muted); margin-bottom: 24px;">Speak with our admissions advisors about cohort availability, prerequisites, and team sponsorship.</p>
+          {% include '_partials/enquiry-form.twig' with {
+            formId: 'course-enquiry-form',
+            defaultType: 'programme',
+            selectedCourse: entry.slug,
+            submitLabel: entry.ctaButtonLabel ?: 'Submit Programme Enquiry'
+          } %}
+        </div>
+      </div>
+
+      <aside class="sidebar-card" aria-label="Course key details">
+        <h3>Key Details</h3>
+        <ul class="spec-list">
+          {% if entry.courseLevel %}
+            <li><span>Level</span><strong>{{ entry.courseLevel.label }}</strong></li>
+          {% endif %}
+          {% if entry.courseDuration %}
+            <li><span>Duration</span><strong>{{ entry.courseDuration }}</strong></li>
+          {% endif %}
+          {% if entry.deliveryMode %}
+            <li><span>Delivery</span><strong>{{ entry.deliveryMode.label }}</strong></li>
+          {% endif %}
+          {% if entry.nextCohortDate %}
+            <li><span>Next Cohort</span><strong>{{ entry.nextCohortDate|date('M j, Y') }}</strong></li>
+          {% endif %}
+          {% if category %}
+            <li><span>Discipline</span><strong>{{ category.title }}</strong></li>
+          {% endif %}
+        </ul>
+        <a href="#programme-enquiry" class="btn btn-primary" style="width: 100%;" data-track-cta="Course Sidebar Enquiry">
+          {{ entry.ctaButtonLabel ?: 'Enquire Now' }}
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  {% set relatedCourses = category ? craft.entries.section('courses').relatedTo(category).id('not ' ~ entry.id).with(['courseCategories', 'courseInstructors', 'featuredImage']).limit(3).all() : [] %}
+  {% if relatedCourses|length %}
+    <section class="section bg-light" aria-labelledby="related-courses-heading">
+      <div class="container">
+        <h2 id="related-courses-heading">Related Programmes</h2>
+        <div class="grid grid-3" style="margin-top: 24px;">
+          {% for rel in relatedCourses %}
+            {% include '_partials/course-card.twig' with { course: rel } only %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

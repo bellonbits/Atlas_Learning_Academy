@@ -1,0 +1,65 @@
+fieldLayouts:
+  648ac33e-3e63-4cbe-90fe-c3e5a57a1d1b:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 46655611-243c-430b-91b1-e7958ab88088 # Institution Name
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 493e2810-e69c-4601-a80e-66c534abb9ce
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f728f591-4646-4b8f-ad9c-78814d912100 # Institution Tagline
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: aa08fde7-d891-4919-9990-dd150d7df4c7
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6ef1fb4a-a5e2-4bc9-8d36-ad48b63cbbae # SEO Meta Description
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5b74496d-96d0-4a1f-ac0e-85e5da5c13e5
+            userCondition: null
+            warning: null
+            width: 100
+        name: Settings
+        uid: 0e696abe-bb20-4594-8999-8d477f2564c7
+        userCondition: null
+    thumbFieldKey: null
+handle: siteSettings
+name: 'Site Settings'
+sortOrder: 1

@@ -1,0 +1,57 @@
+columnSuffix: null
+handle: deliveryMode
+instructions: null
+name: 'Delivery Mode'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'Live Online'
+        -
+          - value
+          - 'Live Online'
+        -
+          - default
+          - true
+    -
+      __assoc__:
+        -
+          - label
+          - Hybrid
+        -
+          - value
+          - Hybrid
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - label
+          - On-Campus
+        -
+          - value
+          - On-Campus
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - label
+          - Self-Paced
+        -
+          - value
+          - Self-Paced
+        -
+          - default
+          - false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

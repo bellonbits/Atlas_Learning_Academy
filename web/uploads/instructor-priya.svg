@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="instructor-priya.svg">
+
+  <defs>
+    <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F3D5E"/>
+      <stop offset="100%" stop-color="#1769AA"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="#F5F8FC"/>
+  <rect x="40" y="40" width="520" height="520" rx="28" fill="url(#ig)"/>
+  <circle cx="300" cy="230" r="105" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="3"/>
+  <text x="300" y="252" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="700" fill="#FFFFFF">PN</text>
+  <rect x="120" y="390" width="360" height="90" rx="14" fill="#FFFFFF" fill-opacity="0.12"/>
+  <text x="300" y="444" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#FFFFFF">Dr. Priya Nair</text>
+
+</svg>

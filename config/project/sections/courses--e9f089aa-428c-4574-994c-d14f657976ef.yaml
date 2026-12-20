@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 71ae9d69-c4f3-4605-85d7-380361935634 # Course
+handle: courses
+maxAuthors: 1
+minAuthors: 1
+name: Courses
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  0ffe9fbd-4c0e-439c-bea1-7113878f01ac: # Atlas Learning Academy
+    enabledByDefault: true
+    hasUrls: true
+    template: courses/_entry
+    uriFormat: 'courses/{slug}'
+type: channel

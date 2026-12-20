@@ -1,0 +1,137 @@
+{# Reusable Accessible Enquiry / Contact Form Partial #}
+{% set formId = formId ?? 'atlas-enquiry-form' %}
+{% set defaultType = defaultType ?? 'general' %}
+{% set selectedCourse = selectedCourse ?? '' %}
+{% set allCourses = allCourses ?? craft.entries.section('courses').orderBy('title asc').all() %}
+{% set errors = enquiryErrors ?? {} %}
+{% set values = enquiryValues ?? {} %}
+
+{% set notice = craft.app.session.getFlash('notice') %}
+{% set errorFlash = craft.app.session.getFlash('error') %}
+
+<form
+  id="{{ formId }}"
+  action="{{ url('atlas/enquiry/submit') }}"
+  method="post"
+  class="form-stack"
+  data-atlas-enquiry-form
+  novalidate
+>
+  {{ csrfInput() }}
+  {{ actionInput('atlas/enquiry/submit') }}
+  {{ redirectInput(craft.app.request.absoluteUrl) }}
+
+  <div
+    data-form-status
+    role="status"
+    aria-live="polite"
+    {% if not notice and not errorFlash %}hidden{% endif %}
+    class="alert {{ notice ? 'alert-success' : (errorFlash ? 'alert-error' : '') }}"
+  >
+    {{ notice ?: errorFlash }}
+  </div>
+
+  {# Honeypot spam prevention #}
+  <div class="honeypot-field" aria-hidden="true">
+    <label for="{{ formId }}-website">Leave this field blank</label>
+    <input type="text" id="{{ formId }}-website" name="website_url" tabindex="-1" autocomplete="off">
+  </div>
+
+  <div class="form-row">
+    <div>
+      <label for="{{ formId }}-fullName">Full Name <span aria-hidden="true">*</span></label>
+      <input
+        type="text"
+        id="{{ formId }}-fullName"
+        name="fullName"
+        required
+        autocomplete="name"
+        value="{{ values.fullName ?? '' }}"
+        aria-describedby="{{ formId }}-fullName-err"
+      >
+      <div id="{{ formId }}-fullName-err" class="field-error" data-error-for="fullName" {% if errors.fullName is not defined %}hidden{% endif %}>
+        {{ errors.fullName ?? '' }}
+      </div>
+    </div>
+
+    <div>
+      <label for="{{ formId }}-email">Email Address <span aria-hidden="true">*</span></label>
+      <input
+        type="email"
+        id="{{ formId }}-email"
+        name="email"
+        required
+        autocomplete="email"
+        value="{{ values.email ?? '' }}"
+        aria-describedby="{{ formId }}-email-err"
+      >
+      <div id="{{ formId }}-email-err" class="field-error" data-error-for="email" {% if errors.email is not defined %}hidden{% endif %}>
+        {{ errors.email ?? '' }}
+      </div>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div>
+      <label for="{{ formId }}-phone">Telephone (Optional)</label>
+      <input
+        type="tel"
+        id="{{ formId }}-phone"
+        name="phone"
+        autocomplete="tel"
+        value="{{ values.phone ?? '' }}"
+      >
+    </div>
+
+    <div>
+      <label for="{{ formId }}-enquiryType">Enquiry Type</label>
+      <select id="{{ formId }}-enquiryType" name="enquiryType">
+        <option value="programme" {{ (values.enquiryType ?? defaultType) == 'programme' ? 'selected' }}>Programme Enquiry</option>
+        <option value="admissions" {{ (values.enquiryType ?? defaultType) == 'admissions' ? 'selected' }}>Admissions Guidance</option>
+        <option value="general" {{ (values.enquiryType ?? defaultType) == 'general' ? 'selected' }}>General Enquiry</option>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="{{ formId }}-courseSlug">Programme of Interest (Optional)</label>
+    <select id="{{ formId }}-courseSlug" name="courseSlug">
+      <option value="">— Select a programme —</option>
+      {% for c in allCourses %}
+        <option value="{{ c.slug }}" {{ (values.courseSlug ?? selectedCourse) == c.slug ? 'selected' }}>
+          {{ c.title }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div>
+    <label for="{{ formId }}-message">How can we assist you? <span aria-hidden="true">*</span></label>
+    <textarea
+      id="{{ formId }}-message"
+      name="message"
+      rows="4"
+      required
+      aria-describedby="{{ formId }}-message-err"
+    >{{ values.message ?? '' }}</textarea>
+    <div id="{{ formId }}-message-err" class="field-error" data-error-for="message" {% if errors.message is not defined %}hidden{% endif %}>
+      {{ errors.message ?? '' }}
+    </div>
+  </div>
+
+  <div>
+    <label style="display: flex; align-items: flex-start; gap: 10px; font-weight: 500; cursor: pointer;">
+      <input type="checkbox" name="consent" value="1" required style="width: auto; margin-top: 4px;" aria-describedby="{{ formId }}-consent-err">
+      <span>I agree to Atlas Learning Academy processing my enquiry in accordance with the <a href="{{ url('privacy-policy') }}">Privacy Policy</a>.</span>
+    </label>
+    <div id="{{ formId }}-consent-err" class="field-error" data-error-for="consent" {% if errors.consent is not defined %}hidden{% endif %}>
+      {{ errors.consent ?? '' }}
+    </div>
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn-primary">
+      {{ submitLabel ?? 'Submit Enquiry' }}
+    </button>
+  </div>
+</form>

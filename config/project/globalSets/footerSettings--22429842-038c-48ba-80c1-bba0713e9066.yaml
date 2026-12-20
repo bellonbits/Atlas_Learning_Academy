@@ -1,0 +1,82 @@
+fieldLayouts:
+  2f092e5c-44f8-4565-a5b7-8368e35bfe6b:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 0a2db73f-295e-40b6-aa77-24de7fdd1079 # Footer Summary
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4ca88d16-e293-4cd9-9dfb-1f28150a6f09
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: bd97ae50-ba60-461d-8f09-3ac4b2279fee # Copyright Notice
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: cce20588-3d11-4b71-8181-b2e4b0f2edd4
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 64ffac94-f3f9-4ee7-8268-b8c6b13aa3e2 # Footer Quick Links
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d15c3064-1824-4898-8af5-89b300fa147e
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 38ed97c9-fe88-4b14-9f6c-a2c706c3c6f9 # Footer Programme Links
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b946d01b-9ca7-4217-bdc3-c912d2c3d901
+            userCondition: null
+            warning: null
+            width: 100
+        name: Settings
+        uid: 00664f84-22bb-4ae7-8b33-2e0f9d39acc5
+        userCondition: null
+    thumbFieldKey: null
+handle: footerSettings
+name: 'Footer Settings'
+sortOrder: 5

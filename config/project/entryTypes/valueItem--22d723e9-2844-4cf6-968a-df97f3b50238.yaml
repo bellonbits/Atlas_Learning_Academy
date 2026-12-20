@@ -1,0 +1,60 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  dc7c84a1-2e12-45e4-ab58-745c0c4d2907:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6f8df28e-54fc-4708-b4a9-9e22866974aa # Title
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f4c4ab79-4723-490a-a870-2f452086bec5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 986ae206-a2b3-42b5-b951-cfc16be55522 # Description
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7aad7d98-1d18-463d-af59-568da20e8585
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: b1c1d828-adc4-422e-b551-86a68bf6dc9c
+        userCondition: null
+    thumbFieldKey: null
+handle: valueItem
+hasTitleField: false
+icon: null
+name: 'Institutional Value'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

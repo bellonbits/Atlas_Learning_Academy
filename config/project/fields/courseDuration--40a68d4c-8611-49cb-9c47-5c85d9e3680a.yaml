@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: courseDuration
+instructions: null
+name: Duration
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: 'e.g. 12 Weeks · Part-time'
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

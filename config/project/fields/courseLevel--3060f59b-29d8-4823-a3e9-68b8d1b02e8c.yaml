@@ -1,0 +1,57 @@
+columnSuffix: null
+handle: courseLevel
+instructions: null
+name: 'Course Level'
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Foundation
+        -
+          - value
+          - Foundation
+        -
+          - default
+          - true
+    -
+      __assoc__:
+        -
+          - label
+          - Intermediate
+        -
+          - value
+          - Intermediate
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - label
+          - Advanced
+        -
+          - value
+          - Advanced
+        -
+          - default
+          - false
+    -
+      __assoc__:
+        -
+          - label
+          - Executive
+        -
+          - value
+          - Executive
+        -
+          - default
+          - false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

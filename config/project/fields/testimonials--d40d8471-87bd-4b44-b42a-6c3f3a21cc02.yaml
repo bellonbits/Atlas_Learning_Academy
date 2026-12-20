@@ -1,0 +1,28 @@
+columnSuffix: null
+handle: testimonials
+instructions: 'Clearly identified demonstration testimonials for layout preview.'
+name: 'Student Testimonials (Demonstration)'
+searchable: false
+settings:
+  createButtonLabel: null
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 23b12be0-999c-4a71-b776-3056c060cebf # Testimonial
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: cards
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

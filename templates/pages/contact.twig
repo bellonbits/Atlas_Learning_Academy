@@ -1,0 +1,47 @@
+{% extends '_layouts/base.twig' %}
+
+{% block content %}
+  <section class="page-banner">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="{{ url('/') }}">Home</a> /</li>
+          <li aria-current="page">Contact</li>
+        </ol>
+      </nav>
+      {% if entry.heroEyebrow %}<span class="eyebrow">{{ entry.heroEyebrow }}</span>{% endif %}
+      <h1>{{ entry.heroHeading ?: entry.title }}</h1>
+      <p class="lead">{{ entry.heroSubheading }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-layout">
+      <div>
+        <div class="prose" style="margin-bottom: 28px;">
+          {{ entry.bodyContent|raw }}
+        </div>
+
+        {% include '_partials/enquiry-form.twig' with {
+          formId: 'contact-page-form',
+          defaultType: 'general',
+          submitLabel: 'Send Message'
+        } %}
+      </div>
+
+      <aside class="sidebar-card" aria-label="Contact details and campus location">
+        <h3>Institutional Contact</h3>
+        <ul class="spec-list">
+          <li><span>General</span><strong><a href="mailto:{{ contactInformation.primaryEmail }}">{{ contactInformation.primaryEmail }}</a></strong></li>
+          <li><span>Admissions</span><strong><a href="mailto:{{ contactInformation.admissionsEmail }}">{{ contactInformation.admissionsEmail }}</a></strong></li>
+          <li><span>Telephone</span><strong>{{ contactInformation.phone }}</strong></li>
+          <li><span>Office Hours</span><strong>{{ contactInformation.officeHours }}</strong></li>
+        </ul>
+
+        <h3>Campus Location</h3>
+        <p style="margin: 0 0 8px; font-weight: 600; color: var(--navy);">{{ contactInformation.cityCountry }}</p>
+        <p style="margin: 0; color: var(--text-muted); white-space: pre-line;">{{ contactInformation.campusAddress }}</p>
+      </aside>
+    </div>
+  </section>
+{% endblock %}

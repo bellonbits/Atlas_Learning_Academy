@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 5f01993b-92f6-4c78-bc8b-4b6dfbc1e2bf # Admissions
+handle: admissions
+maxAuthors: 1
+minAuthors: 1
+name: Admissions
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  0ffe9fbd-4c0e-439c-bea1-7113878f01ac: # Atlas Learning Academy
+    enabledByDefault: true
+    hasUrls: true
+    template: pages/admissions
+    uriFormat: admissions
+type: single

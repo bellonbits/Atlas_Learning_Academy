@@ -1,0 +1,284 @@
+{# Base Layout — Atlas Learning Academy #}
+{% set siteName = siteSettings.institutionName ?? currentSite.name %}
+{% set currentPath = '/' ~ craft.app.request.pathInfo %}
+{% set pageTitle = seoTitle ?? (entry.seoTitle ?? null) ?: ((entry.title is defined and entry.title != 'Home' ? entry.title ~ ' | ' ~ siteName : siteName ~ ' | ' ~ (siteSettings.tagline ?? 'International Education'))) %}
+{% set metaDescription = seoDescription ?? (entry.seoDescription ?? null) ?: (entry.shortDescription ?? null) ?: (siteSettings.seoDescription ?? '') %}
+{% set canonicalUrl = canonicalUrl ?? craft.app.request.absoluteUrl|split('?')|first %}
+{% set shareImage = (entry.seoImage.one() ?? entry.featuredImage.one() ?? entry.heroImage.one() ?? null) %}
+{% set noIndex = (entry.seoNoIndex ?? false) or craft.app.config.general.disallowRobots %}
+{% set ga4Id = (analyticsConfiguration.ga4MeasurementIdOverride ?? '') ?: getenv('GA4_MEASUREMENT_ID') %}
+{% set gtmId = (analyticsConfiguration.gtmContainerIdOverride ?? '') ?: getenv('GTM_CONTAINER_ID') %}
+{% set analyticsEnabled = analyticsConfiguration.enableAnalytics ?? true %}
+{% set navCourseCategories = craft.categories.group('courseCategories').all() %}
+{% set navPopularCourses = craft.entries.section('courses').isFeatured(true).with(['featuredImage']).limit(4).all() %}
+
+<!DOCTYPE html>
+<html lang="{{ currentSite.language|default('en') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ metaDescription|striptags|trim }}">
+  <link rel="canonical" href="{{ canonicalUrl }}">
+  {% if noIndex %}
+    <meta name="robots" content="noindex, nofollow">
+  {% else %}
+    <meta name="robots" content="index, follow">
+  {% endif %}
+
+  {# Open Graph & Twitter Metadata #}
+  <meta property="og:site_name" content="{{ siteName }}">
+  <meta property="og:type" content="{% block ogType %}website{% endblock %}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ metaDescription|striptags|trim }}">
+  <meta property="og:url" content="{{ canonicalUrl }}">
+  {% if shareImage %}
+    <meta property="og:image" content="{{ shareImage.getUrl() }}">
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ pageTitle }}">
+  <meta name="twitter:description" content="{{ metaDescription|striptags|trim }}">
+
+  {# Typography & Stylesheet #}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url('assets/css/atlas.css') }}?v=2.2.0">
+
+  {# Structured Data (JSON-LD) #}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": {{ siteName|json_encode|raw }},
+    "url": {{ siteUrl|json_encode|raw }},
+    "description": {{ (siteSettings.seoDescription ?? metaDescription)|json_encode|raw }},
+    "email": {{ (contactInformation.primaryEmail ?? '')|json_encode|raw }},
+    "telephone": {{ (contactInformation.phone ?? '')|json_encode|raw }}
+  }
+  </script>
+  {% block structuredData %}{% endblock %}
+
+  {# Consent-Gated Analytics Configuration (No private credentials) #}
+  <script>
+    window.ATLAS_ANALYTICS = {
+      enabled: {{ analyticsEnabled ? 'true' : 'false' }},
+      ga4Id: {{ ga4Id|default('')|json_encode|raw }},
+      gtmId: {{ gtmId|default('')|json_encode|raw }}
+    };
+  </script>
+  {% block pageEvent %}{% endblock %}
+
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+  <script defer src="{{ url('assets/js/atlas.js') }}?v=2.0.0"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" x-data="{ mobileOpen: false, coursesMenuOpen: false }" @keydown.escape.window="mobileOpen = false; coursesMenuOpen = false">
+    <div class="container header-inner">
+      <a href="{{ url('/') }}" class="brand" aria-label="{{ siteName }} Home">
+        <svg class="brand-logo" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" stroke="#102A43" stroke-width="2"/>
+          <path d="M16 5.5L23.5 23.5H20.4L18.8 19.4H13.2L11.6 23.5H8.5L16 5.5Z" fill="#102A43"/>
+          <path d="M14.2 16.8H17.8L16 12L14.2 16.8Z" fill="#FFFFFF"/>
+          <circle cx="16" cy="24.5" r="2" fill="#36B8D8"/>
+        </svg>
+        <span>{{ siteName }}</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Main Navigation">
+        <ul class="nav-list">
+          {% for link in navigation.headerLinks.all() %}
+            {% set href = link.itemUrl starts with 'http' ? link.itemUrl : url(link.itemUrl|trim('/')) %}
+            {% set isCurrent = currentPath == link.itemUrl or (link.itemUrl != '/' and currentPath starts with link.itemUrl) %}
+            {% if link.itemUrl == '/courses' %}
+              <li class="nav-item" @mouseenter="coursesMenuOpen = true" @mouseleave="coursesMenuOpen = false">
+                <button
+                  type="button"
+                  class="nav-trigger"
+                  :aria-expanded="coursesMenuOpen.toString()"
+                  aria-controls="courses-mega-menu"
+                  @click="coursesMenuOpen = !coursesMenuOpen"
+                >
+                  <span>{{ link.itemTitle }}</span>
+                  <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+                  </svg>
+                </button>
+
+                <div
+                  id="courses-mega-menu"
+                  class="mega-menu"
+                  x-show="coursesMenuOpen"
+                  x-transition
+                  x-cloak
+                  @click.outside="coursesMenuOpen = false"
+                >
+                  <div>
+                    <div class="mega-heading">
+                      <span>Course Categories</span>
+                      <a href="{{ url('courses') }}" style="text-transform: none; letter-spacing: 0; font-weight: 600;">View All &rarr;</a>
+                    </div>
+                    <div class="mega-cat-grid">
+                      {% for cat in navCourseCategories %}
+                        {% set catCount = craft.entries.section('courses').relatedTo(cat).count() %}
+                        <a href="{{ url('courses', { category: cat.slug }) }}" class="mega-cat-link">
+                          <span>{{ cat.title }}</span>
+                          <span class="mega-count">{{ catCount }}</span>
+                        </a>
+                      {% endfor %}
+                    </div>
+                  </div>
+
+                  <div class="mega-popular-list">
+                    <div class="mega-heading"><span>Featured Programmes</span></div>
+                    {% for pop in navPopularCourses %}
+                      {% set popImg = pop.featuredImage.one() %}
+                      <a href="{{ pop.url }}" class="mega-popular-item">
+                        {% if popImg %}
+                          <img src="{{ popImg.getUrl() }}" alt="" width="44" height="36">
+                        {% endif %}
+                        <div>
+                          <div style="font-size: 0.875rem; font-weight: 600; color: var(--navy); line-height: 1.25;">{{ pop.title }}</div>
+                          <div style="font-size: 0.75rem; color: var(--text-muted);">{{ pop.courseLevel ? pop.courseLevel.label : '' }} · {{ pop.courseDuration }}</div>
+                        </div>
+                      </a>
+                    {% endfor %}
+                  </div>
+                </div>
+              </li>
+            {% else %}
+              <li class="nav-item">
+                <a
+                  href="{{ href }}"
+                  class="nav-link"
+                  {% if isCurrent %}aria-current="page"{% endif %}
+                  {% if link.openInNewTab %}target="_blank" rel="noopener noreferrer"{% endif %}
+                >{{ link.itemTitle }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+
+        <form action="{{ url('courses') }}" method="get" class="header-search" role="search" aria-label="Search courses" data-track-search="header">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd"/>
+          </svg>
+          <label for="header-course-search" class="sr-only">Search courses</label>
+          <input type="search" id="header-course-search" class="header-search-input" name="q" placeholder="Search courses…">
+        </form>
+
+        <a href="{{ url('admissions') }}" class="btn btn-navy btn-pill" style="padding: 9px 18px; font-size: 0.875rem;" data-track-cta="Header Enquire">Enquire</a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-toggle"
+        :aria-expanded="mobileOpen.toString()"
+        aria-controls="mobile-navigation"
+        @click="mobileOpen = !mobileOpen"
+      >
+        <span x-text="mobileOpen ? 'Close' : 'Menu'">Menu</span>
+      </button>
+    </div>
+
+    <nav
+      id="mobile-navigation"
+      class="nav-mobile"
+      aria-label="Mobile Navigation"
+      x-show="mobileOpen"
+      x-transition
+      x-cloak
+    >
+      <ul>
+        {% for link in navigation.headerLinks.all() %}
+          {% set href = link.itemUrl starts with 'http' ? link.itemUrl : url(link.itemUrl|trim('/')) %}
+          <li>
+            <a href="{{ href }}" class="nav-link" @click="mobileOpen = false">{{ link.itemTitle }}</a>
+          </li>
+        {% endfor %}
+        <li><a href="{{ url('contact') }}" class="nav-link" @click="mobileOpen = false">Contact</a></li>
+      </ul>
+      <a href="{{ url('admissions') }}" class="btn btn-primary btn-pill" style="width: 100%;" @click="mobileOpen = false">Admissions &amp; Enquiries</a>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>{{ siteName }}</h3>
+          <p>{{ footerSettings.footerSummary ?? '' }}</p>
+          <p style="font-size: 0.875rem; color: #94A3B8;">
+            {{ contactInformation.cityCountry ?? '' }}<br>
+            <a href="mailto:{{ contactInformation.admissionsEmail ?? '' }}" style="color: #36B8D8;">{{ contactInformation.admissionsEmail ?? '' }}</a>
+          </p>
+        </div>
+
+        <div>
+          <h3>Institution</h3>
+          <ul class="footer-links">
+            {% for link in footerSettings.quickLinks.all() %}
+              <li><a href="{{ link.itemUrl starts with 'http' ? link.itemUrl : url(link.itemUrl|trim('/')) }}">{{ link.itemTitle }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div>
+          <h3>Programmes</h3>
+          <ul class="footer-links">
+            {% for link in footerSettings.programmeLinks.all() %}
+              <li><a href="{{ link.itemUrl starts with 'http' ? link.itemUrl : url(link.itemUrl|trim('/')) }}">{{ link.itemTitle }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div>
+          <h3>Connect</h3>
+          <ul class="footer-links">
+            {% if socialMedia.linkedinUrl %}<li><a href="{{ socialMedia.linkedinUrl }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>{% endif %}
+            {% if socialMedia.githubUrl %}<li><a href="{{ socialMedia.githubUrl }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>{% endif %}
+            {% if socialMedia.youtubeUrl %}<li><a href="{{ socialMedia.youtubeUrl }}" target="_blank" rel="noopener noreferrer">YouTube</a></li>{% endif %}
+            {% if socialMedia.xUrl %}<li><a href="{{ socialMedia.xUrl }}" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>{% endif %}
+            <li><a href="{{ url('privacy-policy') }}">Privacy &amp; Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; {{ "now"|date("Y") }} {{ footerSettings.copyrightText ?? siteName }}</span>
+        <button type="button" id="atlas-cookie-preferences" class="btn btn-outline-light" style="padding: 8px 14px; font-size: 0.8125rem;">
+          Manage Cookie Preferences
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <aside
+    id="atlas-cookie-banner"
+    class="cookie-banner"
+    role="dialog"
+    aria-labelledby="cookie-banner-title"
+    aria-describedby="cookie-banner-desc"
+    tabindex="-1"
+    hidden
+  >
+    <h2 id="cookie-banner-title" style="color: #FFFFFF; font-size: 1.125rem; margin-bottom: 8px;">
+      {{ analyticsConfiguration.cookieBannerHeading ?? 'Your Privacy & Cookie Preferences' }}
+    </h2>
+    <p id="cookie-banner-desc" style="margin: 0; font-size: 0.9375rem; color: #E2E8F0;">
+      {{ analyticsConfiguration.cookieBannerText ?? 'We use essential cookies for form security and optional analytics cookies (GA4/GTM) with your consent.' }}
+      <a href="{{ url('privacy-policy') }}" style="color: #36B8D8;">Read our Privacy Policy</a>.
+    </p>
+    <div class="cookie-actions">
+      <button type="button" id="atlas-cookie-accept" class="btn btn-cyan">Accept Analytics</button>
+      <button type="button" id="atlas-cookie-decline" class="btn btn-outline-light">Essential Only</button>
+    </div>
+  </aside>
+</body>
+</html>

@@ -1,0 +1,116 @@
+fieldLayouts:
+  5f198710-0696-4e6e-a7c1-75568d3f569d:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a431e80a-b1bb-4335-8eae-ea12e5ee4cd1 # Primary Email
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f14c0f69-5069-4663-96f8-618a168edae5
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7e22c9e3-91a2-468f-9e59-e37a22853af8 # Admissions Email
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e6a1b987-00c3-448e-99db-ab4d9ff52e35
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b78f2bae-141a-453d-8433-52efc656c078 # Telephone
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 93d4a72b-babc-481e-81d3-66f67e2455d9
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6fe5b4f4-a2db-4f9f-b3f6-ffc20beaef33 # Campus Address
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c9a51df2-4cc3-4024-90a9-837074faf3f0
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c3594ecf-8466-46a8-b47f-bae50ccca4e8 # City & Country
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7cd5ce88-0987-4e7d-8470-558248c60366
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5a969e89-f7dc-438e-b0b3-7d3a3516dac5 # Office Hours
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3f165347-4322-4dbc-97e0-7167ebdc64d1
+            userCondition: null
+            warning: null
+            width: 100
+        name: Settings
+        uid: a9c320c5-5a48-4434-b057-67e9d69c5513
+        userCondition: null
+    thumbFieldKey: null
+handle: contactInformation
+name: 'Contact Information'
+sortOrder: 2

@@ -1,0 +1,12 @@
+columnSuffix: null
+handle: admissionsEmail
+instructions: null
+name: 'Admissions Email'
+searchable: false
+settings:
+  placeholder: null
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Email
+warning: null

@@ -1,0 +1,90 @@
+{% extends '_layouts/base.twig' %}
+
+{% set seoTitle = 'Instructors & Faculty | Atlas Learning Academy' %}
+{% set seoDescription = 'Meet the experienced architects, researchers, and executive educators teaching at Atlas Learning Academy.' %}
+
+{% set qParam = craft.app.request.getParam('q')|trim %}
+{% set sortParam = craft.app.request.getParam('sort')|trim ?: 'name' %}
+
+{% set instQuery = craft.entries.section('instructors').with(['featuredImage']) %}
+{% if qParam %}
+  {% set instQuery = instQuery.search(qParam).orderBy('score') %}
+{% elseif sortParam == 'newest' %}
+  {% set instQuery = instQuery.orderBy('postDate desc') %}
+{% else %}
+  {% set instQuery = instQuery.orderBy('title asc') %}
+{% endif %}
+
+{% set instructors = instQuery.all() %}
+
+{% block content %}
+  <section class="page-banner page-banner-centered">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="{{ url('/') }}">Home</a> /</li>
+          <li aria-current="page">Instructors</li>
+        </ol>
+      </nav>
+      <span class="eyebrow">Academic Faculty</span>
+      <h1 class="font-editorial">Instructors</h1>
+      <p class="lead">Practitioners, researchers, and executive educators shaping Atlas Learning Academy programmes.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="catalogue-toolbar" style="margin-bottom: 32px;">
+        <form method="get" action="{{ url('instructors') }}" role="search" aria-label="Search instructors" style="display: flex; gap: 10px; flex: 1; max-width: 380px;" data-track-search="instructors">
+          <label for="instructor-search" class="sr-only">Search instructor</label>
+          <input type="search" id="instructor-search" name="q" value="{{ qParam }}" placeholder="Search instructor…">
+          <button type="submit" class="btn btn-primary">Search</button>
+          {% if qParam %}
+            <a href="{{ url('instructors') }}" class="btn btn-secondary">Reset</a>
+          {% endif %}
+        </form>
+
+        <form method="get" action="{{ url('instructors') }}" style="display: flex; align-items: center; gap: 10px;">
+          {% if qParam %}<input type="hidden" name="q" value="{{ qParam }}">{% endif %}
+          <label for="inst-sort" style="white-space: nowrap; font-size: 0.875rem;">Sort by:</label>
+          <select id="inst-sort" name="sort" onchange="this.form.submit()" style="width: auto; padding: 8px 12px; font-size: 0.875rem;">
+            <option value="name" {{ sortParam == 'name' ? 'selected' }}>Name (A–Z)</option>
+            <option value="newest" {{ sortParam == 'newest' ? 'selected' }}>Recently Added</option>
+          </select>
+        </form>
+      </div>
+
+      {% if instructors|length %}
+        <div class="grid grid-4">
+          {% for inst in instructors %}
+            {% set photo = inst.featuredImage.one() %}
+            {% set taughtCount = craft.entries.section('courses').relatedTo(inst).count() %}
+            <article class="card">
+              {% if photo %}
+                <div class="card-media" style="aspect-ratio: 1 / 1;">
+                  <img src="{{ photo.getUrl() }}" alt="{{ photo.alt ?? inst.title }}" loading="lazy" width="600" height="600">
+                </div>
+              {% endif %}
+              <div class="card-body">
+                <div class="card-meta">
+                  <span class="badge badge-neutral">{{ taughtCount }} {{ taughtCount == 1 ? 'Course' : 'Courses' }}</span>
+                </div>
+                <h2 class="card-title"><a href="{{ inst.url }}">{{ inst.title }}</a></h2>
+                <p style="margin: 0 0 12px; font-weight: 600; font-size: 0.875rem; color: var(--blue);">{{ inst.professionalTitle }}</p>
+                <p style="margin: 0 0 14px; color: var(--text-muted); font-size: 0.875rem;">{{ inst.shortDescription }}</p>
+                <div class="card-footer">
+                  <a href="{{ inst.url }}" style="font-weight: 600;">View Profile &rarr;</a>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="card" style="padding: 40px; text-align: center;">
+          <h2>No matching instructors found</h2>
+          <div><a href="{{ url('instructors') }}" class="btn btn-primary btn-pill">View All Instructors</a></div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

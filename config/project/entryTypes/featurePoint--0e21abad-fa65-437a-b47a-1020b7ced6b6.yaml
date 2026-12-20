@@ -1,0 +1,77 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  caa92d55-b12a-41af-a1e5-27a231f53c59:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6f8df28e-54fc-4708-b4a9-9e22866974aa # Title
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: e61e49d9-16e5-4616-ae86-d24a5545f79d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 994c39e2-8521-4ce0-9ac2-c527223e8266 # Subtitle / Label
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5eb358f8-42ef-48e8-8d87-357e8237757b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 986ae206-a2b3-42b5-b951-cfc16be55522 # Description
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8c26e6f7-b933-49ff-9f8e-7b3e14c4fc37
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 1b91b924-9251-404f-abea-4ac4b7a9ba3f
+        userCondition: null
+    thumbFieldKey: null
+handle: featurePoint
+hasTitleField: false
+icon: null
+name: 'Feature Point'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

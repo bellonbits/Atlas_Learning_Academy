@@ -1,0 +1,84 @@
+{% extends '_layouts/base.twig' %}
+
+{% set photo = entry.featuredImage.one() %}
+{% set coursesTaught = craft.entries.section('courses').relatedTo(entry).with(['courseCategories', 'featuredImage']).all() %}
+{% set authoredResources = craft.entries.section('resources').relatedTo(entry).with(['resourceCategories']).all() %}
+
+{% block content %}
+  <section class="page-banner">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="{{ url('/') }}">Home</a> /</li>
+          <li><a href="{{ url('instructors') }}">Instructors</a> /</li>
+          <li aria-current="page">{{ entry.title }}</li>
+        </ol>
+      </nav>
+      <span class="eyebrow">Faculty Profile</span>
+      <h1>{{ entry.title }}</h1>
+      <p class="lead">{{ entry.professionalTitle }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-layout">
+      <div class="prose">
+        <h2>Biography</h2>
+        {{ entry.biography|raw }}
+
+        {% if entry.experienceSummary %}
+          <h2>Professional Experience</h2>
+          {{ entry.experienceSummary|raw }}
+        {% endif %}
+
+        {% if entry.qualifications|length %}
+          <h2>Academic Qualifications</h2>
+          <ul>
+            {% for q in entry.qualifications %}
+              <li><strong>{{ q.qualification }}</strong> — {{ q.institution }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if coursesTaught|length %}
+          <h2 style="margin-top: 40px;">Programmes Taught</h2>
+          <div class="grid grid-2" style="margin-top: 16px;">
+            {% for course in coursesTaught %}
+              {% include '_partials/course-card.twig' with { course: course } only %}
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if authoredResources|length %}
+          <h2 style="margin-top: 40px;">Published Learning Resources</h2>
+          <ul>
+            {% for res in authoredResources %}
+              <li><a href="{{ res.url }}">{{ res.title }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <aside class="sidebar-card">
+        {% if photo %}
+          <img src="{{ photo.getUrl() }}" alt="{{ photo.alt ?? entry.title }}" width="600" height="600" style="border-radius: var(--radius-md); margin-bottom: 20px;">
+        {% endif %}
+
+        {% if entry.areasOfExpertise|length %}
+          <h3>Areas of Expertise</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;">
+            {% for item in entry.areasOfExpertise %}
+              <span class="badge">{{ item.area }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if entry.linkedinUrl %}
+          <a href="{{ entry.linkedinUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width: 100%;">
+            LinkedIn Profile
+          </a>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
+{% endblock %}

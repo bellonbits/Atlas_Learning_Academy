@@ -1,0 +1,77 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  76af455b-91a9-4f2f-a59d-f9109a8440dd:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 986ae206-a2b3-42b5-b951-cfc16be55522 # Description
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3290fc38-e4c2-48f6-9bf3-11158c1eb41d
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6f8df28e-54fc-4708-b4a9-9e22866974aa # Title
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b11cf790-e782-461e-83d4-cf5804151bf6
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 994c39e2-8521-4ce0-9ac2-c527223e8266 # Subtitle / Label
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4b63d7a6-a264-4a50-8f88-3b6cd51164a4
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 812a2a32-d67d-44f8-ab75-cd37dc70192b
+        userCondition: null
+    thumbFieldKey: null
+handle: testimonialItem
+hasTitleField: false
+icon: null
+name: Testimonial
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

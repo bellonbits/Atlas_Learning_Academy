@@ -1,0 +1,77 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  8b72bc68-f2c2-4938-bde7-76906920c086:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 994c39e2-8521-4ce0-9ac2-c527223e8266 # Subtitle / Label
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d7ed0622-766e-44b1-8c40-43bc786b2f3b
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6f8df28e-54fc-4708-b4a9-9e22866974aa # Title
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a712fa52-2e43-4813-b3a6-ca2e7b8a3bb6
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 986ae206-a2b3-42b5-b951-cfc16be55522 # Description
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0c628f96-8967-4526-aba3-e7b737d21996
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 8ffcb7d9-a8d2-4f60-9873-24bd2bf032a7
+        userCondition: null
+    thumbFieldKey: null
+handle: stepItem
+hasTitleField: false
+icon: null
+name: 'Application Step'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,57 @@
+{% extends '_layouts/base.twig' %}
+
+{% set relatedProgrammes = entry.relatedProgrammes.all() %}
+
+{% block content %}
+  <section class="page-banner">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="{{ url('/') }}">Home</a> /</li>
+          <li><a href="{{ url('news') }}">News &amp; Events</a> /</li>
+          <li aria-current="page">{{ entry.title }}</li>
+        </ol>
+      </nav>
+      <span class="eyebrow">Academic Event</span>
+      <h1>{{ entry.title }}</h1>
+      <p class="lead">{{ entry.shortDescription }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-layout">
+      <div class="prose">
+        {{ entry.bodyContent|raw }}
+      </div>
+
+      <aside class="sidebar-card">
+        <h3>Event Schedule</h3>
+        <ul class="spec-list">
+          {% if entry.eventStartDate %}
+            <li><span>Starts</span><strong>{{ entry.eventStartDate|date('M j, Y · H:i') }}</strong></li>
+          {% endif %}
+          {% if entry.eventEndDate %}
+            <li><span>Ends</span><strong>{{ entry.eventEndDate|date('M j, Y · H:i') }}</strong></li>
+          {% endif %}
+          {% if entry.eventLocation %}
+            <li><span>Location</span><strong>{{ entry.eventLocation }}</strong></li>
+          {% endif %}
+        </ul>
+        {% if entry.eventRegistrationUrl %}
+          <a href="{{ entry.eventRegistrationUrl starts with 'http' ? entry.eventRegistrationUrl : url(entry.eventRegistrationUrl|trim('/')) }}" class="btn btn-primary" style="width: 100%;" data-track-cta="Event Register">
+            Register / Enquire
+          </a>
+        {% endif %}
+
+        {% if relatedProgrammes|length %}
+          <h3 style="margin-top: 24px;">Featured Programme</h3>
+          <ul class="spec-list">
+            {% for prog in relatedProgrammes %}
+              <li><a href="{{ prog.url }}">{{ prog.title }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,67 @@
+defaultPlacement: end
+fieldLayouts:
+  d1dafb22-b253-434b-8aad-6ac1fb751131:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: null
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\TitleField
+            uid: b151864a-1e8e-48e1-89a9-efec0a75239f
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: null
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6f41df42-00c9-4676-af21-e48ec6f1263a # Short Description
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0066f067-6206-4cc0-a409-aba867b1ce28
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 6594de53-8a59-4cbf-9f77-e39da452887c
+        userCondition: null
+    thumbFieldKey: null
+handle: announcementCategories
+name: 'Announcement Categories'
+siteSettings:
+  0ffe9fbd-4c0e-439c-bea1-7113878f01ac: # Atlas Learning Academy
+    hasUrls: true
+    template: news/index
+    uriFormat: 'news/category/{slug}'
+structure:
+  maxLevels: null
+  uid: 8dc4cff7-00ba-4f88-910e-dbf5a300d923

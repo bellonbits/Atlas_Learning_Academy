@@ -1,0 +1,157 @@
+dateModified: 1797759598
+email:
+  fromEmail: admin@atlasacademy.edu
+  fromName: 'Atlas Learning Academy'
+  transportType: craft\mail\transportadapters\Sendmail
+fs:
+  uploads:
+    hasUrls: true
+    name: Uploads
+    settings:
+      path: '@webroot/uploads'
+    type: craft\fs\Local
+    url: '@web/uploads'
+meta:
+  __names__:
+    0a2db73f-295e-40b6-aa77-24de7fdd1079: 'Footer Summary' # Footer Summary
+    0e21abad-fa65-437a-b47a-1020b7ced6b6: 'Feature Point' # Feature Point
+    0e70fc43-e6fd-43dd-88b3-231a34887830: 'GTM Container ID Override' # GTM Container ID Override
+    0ffe9fbd-4c0e-439c-bea1-7113878f01ac: 'Atlas Learning Academy' # Atlas Learning Academy
+    1eeecbfc-c4ff-4c49-a9de-c5889526d430: 'X / Twitter URL' # X / Twitter URL
+    2bfd3efa-dd8a-4836-a54f-5cdb448d0c4d: 'SEO Title' # SEO Title
+    2c76ede9-6c18-4086-8bc1-0b17ddf7fed3: 'Icon Identifier' # Icon Identifier
+    2f0d667c-1caf-4c5a-8680-755cedc6647a: 'Cookie Banner Message' # Cookie Banner Message
+    03bd7952-1331-4687-b448-f1d09d401fa9: 'Areas of Expertise' # Areas of Expertise
+    3e1205b1-f1b3-4009-85d6-2b371ac22bd4: Contact # Contact
+    3ec9c8b0-8529-4727-83e9-2fd1161c7c6d: 'Event Start Date & Time' # Event Start Date & Time
+    4b03034a-87ef-4755-8462-53d71660a1d2: 'Resource Categories' # Resource Categories
+    4f2a2602-5f58-4a55-8211-358b18df0dcc: 'Event Location' # Event Location
+    04fa0ec4-556c-4383-8321-15c16c1d28df: 'Frequently Asked Questions' # Frequently Asked Questions
+    5a969e89-f7dc-438e-b0b3-7d3a3516dac5: 'Office Hours' # Office Hours
+    5d77f31a-623e-407f-a1ab-08992085c762: 'Institutional History' # Institutional History
+    5f01993b-92f6-4c78-bc8b-4b6dfbc1e2bf: Admissions # Admissions
+    5f190f0b-2ddb-4557-90ef-fa531cd6d1d6: 'Professional Title' # Professional Title
+    6ef1fb4a-a5e2-4bc9-8d36-ad48b63cbbae: 'SEO Meta Description' # SEO Meta Description
+    6f8df28e-54fc-4708-b4a9-9e22866974aa: Title # Title
+    6f41df42-00c9-4676-af21-e48ec6f1263a: 'Short Description' # Short Description
+    6fe5b4f4-a2db-4f9f-b3f6-ffc20beaef33: 'Campus Address' # Campus Address
+    7b1ba4b5-bfd0-4f6b-9e06-d29d6b799e58: 'Enable Analytics Tracking' # Enable Analytics Tracking
+    7d83767e-1a47-4877-a529-55afa350f7c9: Navigation # Navigation
+    7d330580-fdae-4d8b-9033-9eba9131995e: Events # Events
+    7e22c9e3-91a2-468f-9e59-e37a22853af8: 'Admissions Email' # Admissions Email
+    8b38a4a6-133e-4799-b6bf-3ec849af9f1b: 'Secondary CTA Label' # Secondary CTA Label
+    8be1e9c8-4857-4cdd-81e4-5ff42d552180: 'Leadership Faculty' # Leadership Faculty
+    9cc41ace-ff1c-4ba4-b9f8-9641b2742736: Instructors # Instructors
+    9d03e985-ce2a-421a-ad6b-42113b5e3a8b: 'GitHub URL' # GitHub URL
+    9d050179-4d75-4c6b-89e5-68d8b57432bb: 'Atlas Learning Academy' # Atlas Learning Academy
+    9fa8a404-eeca-48e9-9374-c3035b99c9e4: 'Social Share Image' # Social Share Image
+    15d1907e-da9b-4df8-9a09-8cb7b84b7819: 'Exclude from Search Engines (noindex)' # Exclude from Search Engines (noindex)
+    22d723e9-2844-4cf6-968a-df97f3b50238: 'Institutional Value' # Institutional Value
+    23b12be0-999c-4a71-b776-3056c060cebf: Testimonial # Testimonial
+    30d4786c-68f7-4e6a-aebd-fd2eb93e458a: 'Application Process Steps' # Application Process Steps
+    0035f463-8d18-41da-aa67-c2cbeef26454: 'CTA Heading' # CTA Heading
+    38ed97c9-fe88-4b14-9f6c-a2c706c3c6f9: 'Footer Programme Links' # Footer Programme Links
+    40a68d4c-8611-49cb-9c47-5c85d9e3680a: Duration # Duration
+    43d5271c-86be-44bd-8e02-2a1939ba2007: 'Header Navigation Links' # Header Navigation Links
+    44cf4561-8ae7-4c0b-ad4c-733ed4721997: 'Event End Date & Time' # Event End Date & Time
+    46ceca49-2a0d-4a28-9d60-ed6b9840019d: 'Navigation Link' # Navigation Link
+    47aa4e7d-416b-4ad3-9798-cd017dd71747: 'About Us' # About Us
+    47d95f65-b20b-4d4c-abb0-d72ea54e6724: 'Delivery Mode' # Delivery Mode
+    51a642ad-87db-4dad-a0e3-3f4e9a29647b: 'Primary CTA Label' # Primary CTA Label
+    57a0bffa-c045-4bf6-9770-2500cb4c9084: 'GA4 Measurement ID Override' # GA4 Measurement ID Override
+    59ba0934-2b39-4768-a8a1-530c5676440b: 'Announcement Category' # Announcement Category
+    59d08de2-f9cd-431c-bcd3-8755c301455b: 'Body Content' # Body Content
+    64ac234a-239b-4e6b-b98e-0620d8e48903: 'Learning Material URL' # Learning Material URL
+    64cc3785-75b4-4652-9df9-ce80dd061514: Homepage # Homepage
+    64ffac94-f3f9-4ee7-8268-b8c6b13aa3e2: 'Footer Quick Links' # Footer Quick Links
+    71ae9d69-c4f3-4605-85d7-380361935634: Course # Course
+    72a8e027-078d-4436-967f-e1e92acbd529: 'Learning Resources' # Learning Resources
+    76a2dcf8-6e87-4aed-bdc2-00f7cf3c99a8: Announcement # Announcement
+    80d5732c-cd3a-4ef0-85ca-cbf8d2d33a4c: Admissions # Admissions
+    81ab3802-4abd-47d9-8c99-326f8c4a3234: 'Institutional Values' # Institutional Values
+    84b0cbb6-dc30-41f7-94d7-222b9dcb1e4a: 'History Milestone' # History Milestone
+    93bef91c-cd10-446d-bfbd-9ae25cf7e05f: Homepage # Homepage
+    540d8398-b000-478d-b672-2b88a9d47310: Event # Event
+    741f71c9-3287-4103-b8ba-af7297614049: 'Professional Experience' # Professional Experience
+    0854f5b7-1249-47ff-98eb-2beac4f2e212: 'Legal Page' # Legal Page
+    924d10f6-72e1-472a-a15d-6516375c740a: 'Learning Resource' # Learning Resource
+    986ae206-a2b3-42b5-b951-cfc16be55522: Description # Description
+    994c39e2-8521-4ce0-9ac2-c527223e8266: 'Subtitle / Label' # Subtitle / Label
+    2930bf43-2bd8-4059-b166-e30977e2e16d: 'Resource Category' # Resource Category
+    3060f59b-29d8-4823-a3e9-68b8d1b02e8c: 'Course Level' # Course Level
+    03931f69-69b4-491f-976d-b480dbbd9e53: 'Open in New Tab' # Open in New Tab
+    4252edc2-f6d6-4c98-9efd-e98066f187a2: Prerequisites # Prerequisites
+    4382e016-a343-4073-9a80-773d7d21d27e: 'Cookie Banner Heading' # Cookie Banner Heading
+    5845b728-ad21-4441-b909-bbc7489ac429: URL # URL
+    8309a4d4-9d8b-4558-aba2-26b2f1f3ce9c: 'Featured Image' # Featured Image
+    9280d79d-28d4-4322-81ba-0ad5d257f1d7: 'Hero Eyebrow' # Hero Eyebrow
+    9822c6e4-c09a-48e8-b686-224bd747a5ce: 'Secondary CTA URL' # Secondary CTA URL
+    51630c39-6ea9-482b-a04c-3d472482370b: 'Contact Information' # Contact Information
+    86975e16-2660-4086-95a8-62d47bd94495: 'LinkedIn Profile URL' # LinkedIn Profile URL
+    118544fa-2a15-4b67-9eed-ea36126642ab: 'About Us' # About Us
+    271498d7-05c3-4f31-8c69-00e86218948c: 'CTA Button Label' # CTA Button Label
+    470801ee-43a8-4e1f-9dc4-a5a35ebadd66: Announcements # Announcements
+    541222b6-d07a-4cb8-860a-b8e8eb62df17: 'CTA Description' # CTA Description
+    957647a3-f645-49a7-a9da-30003efe368f: 'Application Step' # Application Step
+    22429842-038c-48ba-80c1-bba0713e9066: 'Footer Settings' # Footer Settings
+    46655611-243c-430b-91b1-e7958ab88088: 'Institution Name' # Institution Name
+    78509533-cc36-4fe8-9409-040532122512: Contact # Contact
+    a5b30705-1e77-4bd5-a012-82f6380d8cf1: 'Privacy Policy' # Privacy Policy
+    a431e80a-b1bb-4335-8eae-ea12e5ee4cd1: 'Primary Email' # Primary Email
+    aa63c270-de54-4884-b72f-bd1e5b387bc6: 'Related Programmes' # Related Programmes
+    aaa5c8dc-edfa-45f6-b62d-946d111b5dcc: Instructor # Instructor
+    ab6192b9-e46f-4817-b7af-46cff52e8def: 'Course Category' # Course Category
+    af49cb9e-22d5-455a-a222-7f9d2a22b508: 'Vision Statement' # Vision Statement
+    b8ddd347-fbba-4da1-9ab5-2eeda4b29930: Instructors # Instructors
+    b78f2bae-141a-453d-8433-52efc656c078: Telephone # Telephone
+    bb24b990-8b49-43ad-9ff2-41e1acd6fe16: 'Media Library' # Media Library
+    bd97ae50-ba60-461d-8f09-3ac4b2279fee: 'Copyright Notice' # Copyright Notice
+    be09161d-21f6-4ff3-84ff-bae85dbfd708: 'Reading Time' # Reading Time
+    bf09f5da-e2c0-4e8a-87c8-6b84e6010a86: 'Featured on Homepage' # Featured on Homepage
+    c0e1e8c4-e3b5-4904-9a39-46ad998faf44: 'Analytics Configuration' # Analytics Configuration
+    c5dbadcc-9834-46ce-aea4-77c2fefd0356: 'Course Categories' # Course Categories
+    c5ddd397-6536-4f73-be5e-aeb614abb194: 'Social Media' # Social Media
+    c85c6e79-0a9f-4050-a080-9ae046f0eae9: Biography # Biography
+    c3594ecf-8466-46a8-b47f-bae50ccca4e8: 'City & Country' # City & Country
+    c220830f-b1bd-4a40-85e9-7e58308ccd19: 'Hero Subheading' # Hero Subheading
+    cacb3ce0-1756-49fa-84a8-2e1f85d1eec2: 'Curriculum Module' # Curriculum Module
+    cc3d476a-ed91-48f4-982d-5048bc2c1a70: 'Application Deadline' # Application Deadline
+    cd8ac195-e854-45d8-b917-6fee618c5962: 'Institutional Milestones' # Institutional Milestones
+    d082367b-a572-4f05-a56e-f66f75595a21: 'Hero Heading' # Hero Heading
+    d1b69ecd-ee26-4848-a779-c83a6476c9df: 'Hero Image' # Hero Image
+    d2d5baae-2d07-48d1-9e56-6d23aa586d35: 'YouTube URL' # YouTube URL
+    d2fc0db6-d911-47b5-b135-49bca05369c0: Qualifications # Qualifications
+    d40d8471-87bd-4b44-b42a-6c3f3a21cc02: 'Student Testimonials (Demonstration)' # Student Testimonials (Demonstration)
+    d975c40e-3e65-42ee-99de-d87a01e7e65b: 'Learning Outcomes' # Learning Outcomes
+    dd80dfcd-d029-4ec6-a757-4155c850a4bc: 'Registration / Enquiry URL' # Registration / Enquiry URL
+    e0551adf-ccf4-480c-81ca-95968bdb5d8f: 'Next Cohort Start Date' # Next Cohort Start Date
+    e9f089aa-428c-4574-994c-d14f657976ef: Courses # Courses
+    e450e94f-5915-4a86-81f5-7465d446dbee: 'Site Settings' # Site Settings
+    e8333852-cc3f-49c8-a1d6-124f623a6589: 'Primary CTA URL' # Primary CTA URL
+    ebd5194d-0722-485d-be63-f583db5e9959: 'Announcement Categories' # Announcement Categories
+    ef84ca5b-560b-4fff-a2f8-dd9234ffe493: 'CTA Button URL' # CTA Button URL
+    f03e9948-d089-4b40-bc57-0609eff926bc: 'Educational Philosophy' # Educational Philosophy
+    f4e0f50f-8b62-42c7-be8a-5f27d1bea49a: 'Curriculum Overview' # Curriculum Overview
+    f8dfad31-29a6-4dd9-8018-a318ea1510d1: 'FAQ Item' # FAQ Item
+    f728f591-4646-4b8f-ad9c-78814d912100: 'Institution Tagline' # Institution Tagline
+    f766be21-6e2e-4485-8c44-eb3ac6eed25f: 'Mission Statement' # Mission Statement
+    fc574c3c-e0d1-4437-a05a-256eb53d2ac2: 'Why Learn With Atlas' # Why Learn With Atlas
+    fe86f948-1cc6-4271-98d5-352aaa6d207d: Author # Author
+plugins:
+  ckeditor:
+    edition: standard
+    enabled: true
+    schemaVersion: 5.6.0.0
+system:
+  edition: solo
+  live: true
+  name: 'Atlas Learning Academy'
+  schemaVersion: 5.12.0.2
+  timeZone: America/Los_Angeles
+users:
+  allowPublicRegistration: false
+  defaultGroup: null
+  photoSubpath: null
+  photoVolumeUid: null
+  require2fa: false
+  requireEmailVerification: true

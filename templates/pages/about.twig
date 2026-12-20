@@ -1,0 +1,98 @@
+{% extends '_layouts/base.twig' %}
+
+{% block content %}
+  <section class="page-banner">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="{{ url('/') }}">Home</a> /</li>
+          <li aria-current="page">About Us</li>
+        </ol>
+      </nav>
+      {% if entry.heroEyebrow %}<span class="eyebrow">{{ entry.heroEyebrow }}</span>{% endif %}
+      <h1>{{ entry.heroHeading ?: entry.title }}</h1>
+      <p class="lead">{{ entry.heroSubheading }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: start; gap: 48px;">
+        <div class="prose">
+          <h2>Academy Introduction</h2>
+          {{ entry.bodyContent|raw }}
+          <h2>Educational Philosophy</h2>
+          {{ entry.educationalPhilosophy|raw }}
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <div class="card" style="padding: 28px;">
+            <span class="eyebrow">Our Mission</span>
+            <div class="prose">{{ entry.missionStatement|raw }}</div>
+          </div>
+          <div class="card" style="padding: 28px;">
+            <span class="eyebrow">Our Vision</span>
+            <div class="prose">{{ entry.visionStatement|raw }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light" aria-labelledby="values-heading">
+    <div class="container">
+      <span class="eyebrow">Institutional Principles</span>
+      <h2 id="values-heading">Our Values</h2>
+      <div class="grid grid-4" style="margin-top: 28px;">
+        {% for val in entry.valuesList.all() %}
+          <div class="card" style="padding: 24px;">
+            <h3>{{ val.itemTitle }}</h3>
+            <p style="margin: 0; color: var(--text-muted);">{{ val.itemDescription }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="leadership-heading">
+    <div class="container">
+      <span class="eyebrow">Academic Leadership</span>
+      <h2 id="leadership-heading">Faculty Leadership</h2>
+      <div class="grid grid-4" style="margin-top: 28px;">
+        {% for leader in entry.leadershipTeam.with(['featuredImage']).all() %}
+          {% set photo = leader.featuredImage.one() %}
+          <article class="card">
+            {% if photo %}
+              <div class="card-media" style="aspect-ratio: 1 / 1;">
+                <img src="{{ photo.getUrl() }}" alt="{{ photo.alt ?? leader.title }}" loading="lazy" width="600" height="600">
+              </div>
+            {% endif %}
+            <div class="card-body">
+              <h3 class="card-title"><a href="{{ leader.url }}">{{ leader.title }}</a></h3>
+              <p style="margin: 0; font-size: 0.875rem; color: var(--blue); font-weight: 600;">{{ leader.professionalTitle }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light" aria-labelledby="history-heading">
+    <div class="container">
+      <span class="eyebrow">Milestones</span>
+      <h2 id="history-heading">Our History</h2>
+      <div class="prose" style="max-width: 72ch; margin-bottom: 32px;">
+        {{ entry.historyOverview|raw }}
+      </div>
+      <div class="grid grid-4">
+        {% for item in entry.historyMilestones.all() %}
+          <div class="card" style="padding: 24px;">
+            <span class="eyebrow">{{ item.itemSubtitle }}</span>
+            <h3>{{ item.itemTitle }}</h3>
+            <p style="margin: 0; color: var(--text-muted); font-size: 0.9375rem;">{{ item.itemDescription }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

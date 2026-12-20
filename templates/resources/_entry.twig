@@ -1,0 +1,100 @@
+{% extends '_layouts/base.twig' %}
+
+{% set category = entry.resourceCategories.one() %}
+{% set author = entry.resourceAuthor.one() %}
+{% set img = entry.featuredImage.one() %}
+{% set relatedProgrammes = entry.relatedProgrammes.all() %}
+{% set relatedResources = category ? craft.entries.section('resources').relatedTo(category).id('not ' ~ entry.id).limit(3).all() : [] %}
+
+{% block ogType %}article{% endblock %}
+
+{% block pageEvent %}
+  <script>
+    window.ATLAS_PAGE_EVENT = {
+      name: 'resource_engagement',
+      params: {
+        resource_title: {{ entry.title|json_encode|raw }},
+        resource_category: {{ (category.title ?? '')|json_encode|raw }},
+        engagement_type: 'article_view'
+      }
+    };
+  </script>
+{% endblock %}
+
+{% block content %}
+  <section class="page-banner">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="{{ url('/') }}">Home</a> /</li>
+          <li><a href="{{ url('resources') }}">Resources</a> /</li>
+          <li aria-current="page">{{ entry.title }}</li>
+        </ol>
+      </nav>
+      <div class="card-meta" style="margin-bottom: 12px;">
+        {% if category %}<span class="badge">{{ category.title }}</span>{% endif %}
+        {% if entry.readingTime %}<span class="badge badge-neutral">{{ entry.readingTime }}</span>{% endif %}
+        <span style="color: var(--text-muted);">Published {{ entry.postDate|date('F j, Y') }}</span>
+      </div>
+      <h1>{{ entry.title }}</h1>
+      <p class="lead">{{ entry.shortDescription }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container detail-layout">
+      <div>
+        {% if img %}
+          <div style="border-radius: var(--radius-md); overflow: hidden; margin-bottom: 32px;">
+            <img src="{{ img.getUrl() }}" alt="{{ img.alt ?? entry.title }}" width="800" height="480" style="width: 100%;">
+          </div>
+        {% endif %}
+
+        <div class="prose">
+          {{ entry.bodyContent|raw }}
+        </div>
+
+        {% if entry.downloadableMaterialUrl %}
+          <div style="margin-top: 32px;">
+            <a href="{{ entry.downloadableMaterialUrl }}" class="btn btn-primary" data-track-resource="{{ entry.title }}" data-track-type="download">
+              Download Learning Material
+            </a>
+          </div>
+        {% endif %}
+      </div>
+
+      <aside class="sidebar-card">
+        {% if author %}
+          <h3>Author</h3>
+          <p style="margin-bottom: 6px;"><strong><a href="{{ author.url }}">{{ author.title }}</a></strong></p>
+          <p style="margin-top: 0; font-size: 0.9375rem; color: var(--text-muted);">{{ author.professionalTitle }}</p>
+        {% endif %}
+
+        {% if relatedProgrammes|length %}
+          <h3 style="margin-top: 24px;">Related Programmes</h3>
+          <ul class="spec-list">
+            {% for prog in relatedProgrammes %}
+              <li><a href="{{ prog.url }}">{{ prog.title }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
+
+  {% if relatedResources|length %}
+    <section class="section bg-light">
+      <div class="container">
+        <h2>Related Resources</h2>
+        <div class="grid grid-3" style="margin-top: 24px;">
+          {% for rel in relatedResources %}
+            <article class="card" style="padding: 24px;">
+              <h3 class="card-title"><a href="{{ rel.url }}">{{ rel.title }}</a></h3>
+              <p style="margin: 0; color: var(--text-muted); font-size: 0.9375rem;">{{ rel.shortDescription }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

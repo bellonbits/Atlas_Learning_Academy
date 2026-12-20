@@ -1,0 +1,95 @@
+{% extends '_layouts/base.twig' %}
+
+{% set seoTitle = 'News, Announcements & Events | Atlas Learning Academy' %}
+{% set seoDescription = 'Stay informed on Atlas Learning Academy announcements, upcoming cohorts, application deadlines, and academic events.' %}
+
+{% set categorySlug = category is defined ? category.slug : craft.app.request.getParam('category')|trim %}
+{% set allCategories = craft.categories.group('announcementCategories').all() %}
+{% set activeCategory = category is defined ? category : (categorySlug ? craft.categories.group('announcementCategories').slug(categorySlug).one() : null) %}
+
+{% set annQuery = craft.entries.section('announcements').with(['announcementCategories', 'featuredImage']).orderBy('postDate desc') %}
+{% if activeCategory %}
+  {% set annQuery = annQuery.relatedTo(activeCategory) %}
+{% endif %}
+{% paginate annQuery.limit(6) as pageInfo, announcements %}
+
+{% set upcomingEvents = craft.entries.section('events').orderBy('eventStartDate asc').all() %}
+
+{% block content %}
+  <section class="page-banner">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="{{ url('/') }}">Home</a> /</li>
+          <li aria-current="page">News &amp; Announcements</li>
+        </ol>
+      </nav>
+      <span class="eyebrow">Institutional Updates</span>
+      <h1>{{ activeCategory ? activeCategory.title : 'News, Announcements & Events' }}</h1>
+      <p class="lead">Official announcements, upcoming cohort launches, application deadlines, and open academic events.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="pill-filters">
+        <a href="{{ url('news') }}" class="pill {{ not activeCategory ? 'is-active' }}">All Updates</a>
+        {% for cat in allCategories %}
+          <a href="{{ url('news', { category: cat.slug }) }}" class="pill {{ activeCategory and activeCategory.id == cat.id ? 'is-active' }}">
+            {{ cat.title }}
+          </a>
+        {% endfor %}
+      </div>
+
+      <div class="grid grid-2">
+        {% for ann in announcements %}
+          {% set cat = ann.announcementCategories.one() %}
+          <article class="card" style="padding: 24px;">
+            <div class="card-meta">
+              {% if cat %}<span class="badge">{{ cat.title }}</span>{% endif %}
+              <span style="color: var(--text-muted);">{{ ann.postDate|date('M j, Y') }}</span>
+              {% if ann.deadlineDate %}
+                <span class="badge badge-neutral">Deadline: {{ ann.deadlineDate|date('M j, Y') }}</span>
+              {% endif %}
+            </div>
+            <h2 class="card-title"><a href="{{ ann.url }}">{{ ann.title }}</a></h2>
+            <p style="margin: 0 0 16px; color: var(--text-muted);">{{ ann.shortDescription }}</p>
+            <div class="card-footer">
+              <a href="{{ ann.url }}" style="font-weight: 600;">Read Announcement &rarr;</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% include '_partials/pagination.twig' with { pageInfo: pageInfo } only %}
+    </div>
+  </section>
+
+  {% if upcomingEvents|length %}
+    <section class="section bg-light" aria-labelledby="events-heading">
+      <div class="container">
+        <span class="eyebrow">Academic Calendar</span>
+        <h2 id="events-heading">Upcoming Events &amp; Information Sessions</h2>
+        <div class="grid grid-2" style="margin-top: 24px;">
+          {% for ev in upcomingEvents %}
+            <article class="card" style="padding: 24px;">
+              <div class="card-meta">
+                {% if ev.eventStartDate %}
+                  <span class="badge">{{ ev.eventStartDate|date('M j, Y · H:i') }}</span>
+                {% endif %}
+                {% if ev.eventLocation %}
+                  <span class="badge badge-neutral">{{ ev.eventLocation }}</span>
+                {% endif %}
+              </div>
+              <h3 class="card-title"><a href="{{ ev.url }}">{{ ev.title }}</a></h3>
+              <p style="margin: 0 0 16px; color: var(--text-muted);">{{ ev.shortDescription }}</p>
+              <div class="card-footer">
+                <a href="{{ ev.url }}" style="font-weight: 600;">Event Details &rarr;</a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

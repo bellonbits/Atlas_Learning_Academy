@@ -1,0 +1,24 @@
+columnSuffix: null
+handle: announcementCategories
+instructions: null
+name: 'Announcement Category'
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: null
+  minRelations: null
+  selectionLabel: null
+  showSearchInput: true
+  showSiteMenu: false
+  source: 'group:ebd5194d-0722-485d-be63-f583db5e9959' # Announcement Categories
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Categories
+warning: null

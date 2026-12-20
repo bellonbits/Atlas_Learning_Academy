@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: aaa5c8dc-edfa-45f6-b62d-946d111b5dcc # Instructor
+handle: instructors
+maxAuthors: 1
+minAuthors: 1
+name: Instructors
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  0ffe9fbd-4c0e-439c-bea1-7113878f01ac: # Atlas Learning Academy
+    enabledByDefault: true
+    hasUrls: true
+    template: instructors/_entry
+    uriFormat: 'instructors/{slug}'
+type: channel

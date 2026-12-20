@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="hero-campus.svg">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#102A43"/>
+      <stop offset="60%" stop-color="#1769AA"/>
+      <stop offset="100%" stop-color="#36B8D8"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="960" cy="180" r="240" fill="#36B8D8" opacity="0.18"/>
+  <circle cx="220" cy="680" r="300" fill="#FFFFFF" opacity="0.06"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1">
+    <line x1="0" y1="200" x2="1200" y2="200"/>
+    <line x1="0" y1="400" x2="1200" y2="400"/>
+    <line x1="0" y1="600" x2="1200" y2="600"/>
+    <line x1="300" y1="0" x2="300" y2="800"/>
+    <line x1="600" y1="0" x2="600" y2="800"/>
+    <line x1="900" y1="0" x2="900" y2="800"/>
+  </g>
+  <rect x="140" y="150" width="920" height="500" rx="24" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="200" y="210" width="380" height="240" rx="16" fill="#FFFFFF" fill-opacity="0.92"/>
+  <rect x="228" y="242" width="120" height="14" rx="7" fill="#36B8D8"/>
+  <rect x="228" y="274" width="280" height="22" rx="6" fill="#102A43"/>
+  <rect x="228" y="310" width="240" height="14" rx="6" fill="#667085" opacity="0.6"/>
+  <rect x="228" y="336" width="200" height="14" rx="6" fill="#667085" opacity="0.4"/>
+  <rect x="228" y="382" width="130" height="36" rx="8" fill="#1769AA"/>
+  <rect x="620" y="210" width="380" height="110" rx="16" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.25"/>
+  <circle cx="675" cy="265" r="24" fill="#36B8D8"/>
+  <rect x="720" y="245" width="210" height="16" rx="6" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="720" y="273" width="150" height="12" rx="6" fill="#FFFFFF" opacity="0.55"/>
+  <rect x="620" y="340" width="380" height="110" rx="16" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-opacity="0.25"/>
+  <circle cx="675" cy="395" r="24" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="720" y="375" width="220" height="16" rx="6" fill="#FFFFFF" opacity="0.9"/>
+  <rect x="720" y="403" width="170" height="12" rx="6" fill="#FFFFFF" opacity="0.55"/>
+  <rect x="200" y="480" width="800" height="110" rx="16" fill="#102A43" fill-opacity="0.55" stroke="#36B8D8" stroke-opacity="0.4"/>
+  <text x="240" y="545" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Atlas Learning Academy — Global Executive &amp; Technical Education</text>
+
+</svg>

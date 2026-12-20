@@ -1,0 +1,22 @@
+{% extends '_layouts/base.twig' %}
+
+{% block content %}
+  <section class="page-banner">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="{{ url('/') }}">Home</a> /</li>
+          <li aria-current="page">{{ entry.title }}</li>
+        </ol>
+      </nav>
+      <h1>{{ entry.title }}</h1>
+      <p class="lead">{{ entry.shortDescription }}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose" style="max-width: 78ch;">
+      {{ entry.bodyContent|raw }}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,9 @@
+/.env
+/.env.local
+/.idea
+/vendor
+/storage/runtime/*
+/storage/logs/*
+/storage/backups/*
+/web/cpresources/*
+.DS_Store

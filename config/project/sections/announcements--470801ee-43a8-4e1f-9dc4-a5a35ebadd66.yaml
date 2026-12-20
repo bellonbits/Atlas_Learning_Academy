@@ -1,0 +1,21 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: 76a2dcf8-6e87-4aed-bdc2-00f7cf3c99a8 # Announcement
+handle: announcements
+maxAuthors: 1
+minAuthors: 1
+name: Announcements
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  0ffe9fbd-4c0e-439c-bea1-7113878f01ac: # Atlas Learning Academy
+    enabledByDefault: true
+    hasUrls: true
+    template: news/_entry
+    uriFormat: 'news/{slug}'
+type: channel

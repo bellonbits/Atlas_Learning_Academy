@@ -1,0 +1,24 @@
+{# Accessible Pagination Partial #}
+{% if pageInfo is defined and pageInfo.totalPages > 1 %}
+  <nav aria-label="Pagination">
+    <ul class="pagination">
+      {% if pageInfo.prevUrl %}
+        <li><a href="{{ pageInfo.prevUrl }}" rel="prev" aria-label="Previous page">&larr; Prev</a></li>
+      {% endif %}
+
+      {% for page, url in pageInfo.getPrevUrls(3) %}
+        <li><a href="{{ url }}" aria-label="Page {{ page }}">{{ page }}</a></li>
+      {% endfor %}
+
+      <li><span class="is-current" aria-current="page">{{ pageInfo.currentPage }}</span></li>
+
+      {% for page, url in pageInfo.getNextUrls(3) %}
+        <li><a href="{{ url }}" aria-label="Page {{ page }}">{{ page }}</a></li>
+      {% endfor %}
+
+      {% if pageInfo.nextUrl %}
+        <li><a href="{{ pageInfo.nextUrl }}" rel="next" aria-label="Next page">Next &rarr;</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}
