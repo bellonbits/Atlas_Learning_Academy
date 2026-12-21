@@ -5,17 +5,22 @@ PORT="${PORT:-8080}"
 sed -ri -e "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
 sed -ri -e "s/:80/:${PORT}/g" /etc/apache2/sites-available/000-default.conf
 
-# Run one-time DB bootstrap in background so Apache binds $PORT immediately
+# Run one-time DB bootstrap in background with PostgreSQL advisory lock
 if [ -n "${DATABASE_URL:-}" ] || [ -n "${CRAFT_DB_SERVER:-}" ]; then
   (
     php -r '
       require "vendor/autoload.php";
       $cfg = require "config/db.php";
-      $schema = getenv("CRAFT_DB_SCHEMA") ?: "public";
+      $schema = preg_replace("/[^a-zA-Z0-9_]/", "", getenv("CRAFT_DB_SCHEMA") ?: "public");
       $prefix = getenv("CRAFT_DB_TABLE_PREFIX") ?: "";
       $pdo = new PDO($cfg->dsn, $cfg->user, $cfg->password, $cfg->attributes ?? []);
+      $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+      $gotLock = $pdo->query("SELECT pg_try_advisory_lock(987654321)")->fetchColumn();
+      if (!$gotLock) {
+        exit(0);
+      }
       if ($schema !== "public") {
-        $pdo->exec("CREATE SCHEMA IF NOT EXISTS \"" . str_replace("\"", "", $schema) . "\"");
+        try { $pdo->exec("CREATE SCHEMA IF NOT EXISTS \"" . $schema . "\""); } catch (Throwable $e) {}
       }
       $stmt = $pdo->prepare("SELECT 1 FROM information_schema.tables WHERE table_schema = ? AND table_name = ?");
       $stmt->execute([$schema, $prefix . "info"]);
@@ -23,8 +28,8 @@ if [ -n "${DATABASE_URL:-}" ] || [ -n "${CRAFT_DB_SERVER:-}" ]; then
         exit(0);
       }
       if ($schema !== "public") {
-        $pdo->exec("DROP SCHEMA IF EXISTS \"" . str_replace("\"", "", $schema) . "\" CASCADE");
-        $pdo->exec("CREATE SCHEMA \"" . str_replace("\"", "", $schema) . "\"");
+        $pdo->exec("DROP SCHEMA IF EXISTS \"" . $schema . "\" CASCADE");
+        $pdo->exec("CREATE SCHEMA \"" . $schema . "\"");
       }
       exit(2);
     '
