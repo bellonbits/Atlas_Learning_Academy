@@ -37,13 +37,18 @@ if ($databaseUrl) {
         $attributes[\PDO::ATTR_EMULATE_PREPARES] = true;
     }
 
-    return DbConfig::create()
+    $dbConfig = DbConfig::create()
         ->dsn($dsn)
         ->user($user)
         ->password($password)
         ->schema(App::env('CRAFT_DB_SCHEMA') ?: 'public')
-        ->tablePrefix(App::env('CRAFT_DB_TABLE_PREFIX') ?: '')
-        ->attributes($attributes);
+        ->tablePrefix(App::env('CRAFT_DB_TABLE_PREFIX') ?: '');
+
+    if ($attributes) {
+        $dbConfig->attributes = $attributes;
+    }
+
+    return $dbConfig;
 }
 
 return DbConfig::create()
