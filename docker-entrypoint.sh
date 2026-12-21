@@ -13,14 +13,11 @@ if [ -n "${DATABASE_URL:-}" ] || [ -n "${CRAFT_DB_SERVER:-}" ]; then
       require "vendor/autoload.php";
       $cfg = require "config/db.php";
       $schema = preg_replace("/[^a-zA-Z0-9_]/", "", getenv("CRAFT_DB_SCHEMA") ?: "public");
-      $prefix = getenv("CRAFT_DB_TABLE_PREFIX") ?: "";
+      $prefix = getenv("CRAFT_DB_TABLE_PREFIX") ?: "atlas_";
       $pdo = new PDO($cfg->dsn, $cfg->user, $cfg->password, $cfg->attributes ?? []);
       $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
       if (!$pdo->query("SELECT pg_try_advisory_lock(987654321)")->fetchColumn()) {
         exit(1);
-      }
-      if ($schema !== "public") {
-        try { $pdo->exec("CREATE SCHEMA IF NOT EXISTS \"" . $schema . "\""); } catch (Throwable $e) {}
       }
       $stmt = $pdo->prepare("SELECT 1 FROM information_schema.tables WHERE table_schema = ? AND table_name = ?");
       $stmt->execute([$schema, $prefix . "info"]);
@@ -30,9 +27,11 @@ if [ -n "${DATABASE_URL:-}" ] || [ -n "${CRAFT_DB_SERVER:-}" ]; then
           exit(0);
         }
       }
-      if ($schema !== "public") {
-        $pdo->exec("DROP SCHEMA IF EXISTS \"" . $schema . "\" CASCADE");
-        $pdo->exec("CREATE SCHEMA \"" . $schema . "\"");
+      // Clean up any partial prefixed tables only (never touches non-prefixed tables)
+      $tables = $pdo->prepare("SELECT tablename FROM pg_tables WHERE schemaname = ? AND tablename LIKE ?");
+      $tables->execute([$schema, str_replace("_", "\\_", $prefix) . "%"]);
+      foreach ($tables->fetchAll(PDO::FETCH_COLUMN) as $tbl) {
+        $pdo->exec("DROP TABLE IF EXISTS \"" . $schema . "\".\"" . str_replace("\"", "", $tbl) . "\" CASCADE");
       }
       exit(2);
     '
