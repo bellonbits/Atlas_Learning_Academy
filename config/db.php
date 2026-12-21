@@ -3,7 +3,7 @@
  * Database Configuration
  *
  * Supports discrete CRAFT_DB_* environment variables as well as a standard
- * PostgreSQL DATABASE_URL (e.g., from Neon Postgres on Vercel).
+ * PostgreSQL DATABASE_URL (e.g., from Supabase or Neon Postgres).
  */
 
 use craft\config\DbConfig;
@@ -13,19 +13,28 @@ $databaseUrl = App::env('DATABASE_URL');
 
 if ($databaseUrl) {
     $parts = parse_url($databaseUrl);
-    $driver = ($parts['scheme'] ?? 'pgsql') === 'postgres' ? 'pgsql' : ($parts['scheme'] ?? 'pgsql');
+    $scheme = strtolower($parts['scheme'] ?? 'pgsql');
+    $driver = in_array($scheme, ['postgres', 'postgresql'], true) ? 'pgsql' : $scheme;
     $server = $parts['host'] ?? '127.0.0.1';
     $port = $parts['port'] ?? 5432;
-    $user = $parts['user'] ?? 'postgres';
-    $password = $parts['pass'] ?? '';
+    $user = isset($parts['user']) ? urldecode($parts['user']) : 'postgres';
+    $password = isset($parts['pass']) ? urldecode($parts['pass']) : '';
     $database = ltrim($parts['path'] ?? '', '/');
     $dsn = sprintf('%s:host=%s;port=%s;dbname=%s', $driver, $server, $port, $database);
 
+    $query = [];
     if (!empty($parts['query'])) {
         parse_str($parts['query'], $query);
-        if (!empty($query['sslmode'])) {
-            $dsn .= ';sslmode=' . $query['sslmode'];
-        }
+    }
+    if (!empty($query['sslmode'])) {
+        $dsn .= ';sslmode=' . $query['sslmode'];
+    } elseif ($server !== '127.0.0.1' && $server !== 'localhost' && !str_starts_with($server, '/')) {
+        $dsn .= ';sslmode=require';
+    }
+
+    $attributes = [];
+    if ((int)$port === 6543 || str_contains($server, 'pooler.supabase.com')) {
+        $attributes[\PDO::ATTR_EMULATE_PREPARES] = true;
     }
 
     return DbConfig::create()
@@ -33,7 +42,8 @@ if ($databaseUrl) {
         ->user($user)
         ->password($password)
         ->schema(App::env('CRAFT_DB_SCHEMA') ?: 'public')
-        ->tablePrefix(App::env('CRAFT_DB_TABLE_PREFIX') ?: '');
+        ->tablePrefix(App::env('CRAFT_DB_TABLE_PREFIX') ?: '')
+        ->attributes($attributes);
 }
 
 return DbConfig::create()
