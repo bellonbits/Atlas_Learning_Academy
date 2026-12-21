@@ -5,7 +5,7 @@ PORT="${PORT:-8080}"
 sed -ri -e "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
 sed -ri -e "s/:80/:${PORT}/g" /etc/apache2/sites-available/000-default.conf
 
-# Run one-time DB bootstrap in background so Apache binds $PORT immediately
+# Run one-time DB bootstrap in background using session-level advisory lock
 if [ -n "${DATABASE_URL:-}" ] || [ -n "${CRAFT_DB_SERVER:-}" ]; then
   (
     set +e
@@ -16,24 +16,23 @@ if [ -n "${DATABASE_URL:-}" ] || [ -n "${CRAFT_DB_SERVER:-}" ]; then
       $prefix = getenv("CRAFT_DB_TABLE_PREFIX") ?: "";
       $pdo = new PDO($cfg->dsn, $cfg->user, $cfg->password, $cfg->attributes ?? []);
       $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+      if (!$pdo->query("SELECT pg_try_advisory_lock(987654321)")->fetchColumn()) {
+        exit(1);
+      }
       if ($schema !== "public") {
         try { $pdo->exec("CREATE SCHEMA IF NOT EXISTS \"" . $schema . "\""); } catch (Throwable $e) {}
       }
       $stmt = $pdo->prepare("SELECT 1 FROM information_schema.tables WHERE table_schema = ? AND table_name = ?");
       $stmt->execute([$schema, $prefix . "info"]);
       if ($stmt->fetchColumn()) {
-        try {
-          $hasRow = $pdo->query("SELECT count(*) FROM \"" . $schema . "\".\"" . $prefix . "info\"")->fetchColumn();
-          if ((int)$hasRow > 0) {
-            exit(0);
-          }
-        } catch (Throwable $e) {}
+        $hasRow = $pdo->query("SELECT count(*) FROM \"" . $schema . "\".\"" . $prefix . "info\"")->fetchColumn();
+        if ((int)$hasRow > 0) {
+          exit(0);
+        }
       }
       if ($schema !== "public") {
-        try {
-          $pdo->exec("DROP SCHEMA IF EXISTS \"" . $schema . "\" CASCADE");
-          $pdo->exec("CREATE SCHEMA \"" . $schema . "\"");
-        } catch (Throwable $e) {}
+        $pdo->exec("DROP SCHEMA IF EXISTS \"" . $schema . "\" CASCADE");
+        $pdo->exec("CREATE SCHEMA \"" . $schema . "\"");
       }
       exit(2);
     '
