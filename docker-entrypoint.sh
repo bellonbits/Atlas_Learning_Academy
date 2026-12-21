@@ -11,8 +11,12 @@ if [ -n "${DATABASE_URL:-}" ] || [ -n "${CRAFT_DB_SERVER:-}" ]; then
     require "vendor/autoload.php";
     $cfg = require "config/db.php";
     try {
+      $prefix = getenv("CRAFT_DB_TABLE_PREFIX") ?: "";
+      $schema = getenv("CRAFT_DB_SCHEMA") ?: "public";
       $pdo = new PDO($cfg->dsn, $cfg->user, $cfg->password, $cfg->attributes ?? []);
-      echo $pdo->query("SELECT 1 FROM information_schema.tables WHERE table_schema=\x27public\x27 AND table_name=\x27info\x27")->fetchColumn() ? "1" : "0";
+      $stmt = $pdo->prepare("SELECT 1 FROM information_schema.tables WHERE table_schema = ? AND table_name = ?");
+      $stmt->execute([$schema, $prefix . "info"]);
+      echo $stmt->fetchColumn() ? "1" : "0";
     } catch (Throwable $e) {
       echo "err";
     }
