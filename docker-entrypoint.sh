@@ -22,7 +22,12 @@ if [ -n "${DATABASE_URL:-}" ] || [ -n "${CRAFT_DB_SERVER:-}" ]; then
       $stmt = $pdo->prepare("SELECT 1 FROM information_schema.tables WHERE table_schema = ? AND table_name = ?");
       $stmt->execute([$schema, $prefix . "info"]);
       if ($stmt->fetchColumn()) {
-        exit(0);
+        try {
+          $hasRow = $pdo->query("SELECT count(*) FROM \"" . $schema . "\".\"" . $prefix . "info\"")->fetchColumn();
+          if ((int)$hasRow > 0) {
+            exit(0);
+          }
+        } catch (Throwable $e) {}
       }
       if ($schema !== "public") {
         try {
@@ -35,6 +40,7 @@ if [ -n "${DATABASE_URL:-}" ] || [ -n "${CRAFT_DB_SERVER:-}" ]; then
     STATUS=$?
     if [ "$STATUS" -eq 2 ]; then
       echo "[atlas-bootstrap] Installing Craft CMS 5..."
+      rm -rf /var/www/html/config/project
       php craft install --interactive=0 \
         --username=admin \
         --password="${CRAFT_ADMIN_PASSWORD:-AtlasAdmin2026!}" \
